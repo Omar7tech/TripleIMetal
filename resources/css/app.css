@@ -6,4 +6,12 @@
 @theme {
     --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-ink: #151515;
+    --color-charcoal: #2d2d2d;
+    --color-steel: #818589;
+    --color-line: #e9e9ea;
+    --color-surface: #f6f6f6;
+
+    --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
