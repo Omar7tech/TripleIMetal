@@ -14,10 +14,17 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-white font-sans text-charcoal antialiased">
+        <a
+            href="#main"
+            class="sr-only rounded-full bg-charcoal px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60]"
+        >Skip to content</a>
+
         <x-navigation />
 
-        <main>
+        <main id="main" tabindex="-1" class="outline-none">
             {{ $slot }}
         </main>
+
+        <x-whatsapp-button />
     </body>
 </html>

@@ -30,9 +30,26 @@ test('the current page link is marked as active', function (string $routeName, s
         ->and(substr_count($html, 'aria-current="page"'))->toBe(2);
 })->with('pages');
 
-test('the header shows the company contact details', function () {
-    $this->get(route('home'))
-        ->assertOk()
-        ->assertSee(config('site.email'))
-        ->assertSee(config('site.phones')[0]['number']);
+test('the header shows the phone number and a quote button linking to contact', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee(config('site.phones')[0]['number'])
+        ->assertSee('Get a quote');
+
+    expect($response->getContent())
+        ->toMatch('/<a\s+href="'.preg_quote(route('contact'), '/').'"[^>]*data-quote-button/');
 });
+
+test('every page starts with a skip link to the main content', function (string $routeName) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertSeeInOrder(['href="#main"', 'Skip to content', '<header', 'id="main"'], escape: false);
+})->with('pages');
+
+test('every page has a floating whatsapp button', function (string $routeName) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertSee(config('site.whatsapp').'?text=', escape: false)
+        ->assertSee('Chat with us on WhatsApp');
+})->with('pages');

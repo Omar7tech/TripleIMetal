@@ -1,24 +1,7 @@
 /**
- * Adds a shadow to the sticky header once the page is scrolled.
- */
-function initStickyHeader() {
-    const header = document.querySelector('[data-site-header]');
-
-    if (!header) {
-        return;
-    }
-
-    const updateHeaderState = () => {
-        header.toggleAttribute('data-scrolled', window.scrollY > 10);
-    };
-
-    updateHeaderState();
-    window.addEventListener('scroll', updateHeaderState, { passive: true });
-}
-
-/**
- * Opens and closes the mobile menu, closing it on Escape or when the
- * viewport grows past the desktop breakpoint.
+ * Opens and closes the full-screen mobile menu, locking the page scroll
+ * while it is open and closing it on Escape or when the viewport grows
+ * past the desktop breakpoint.
  */
 function initMobileMenu() {
     const toggleButton = document.querySelector('[data-menu-toggle]');
@@ -36,6 +19,7 @@ function initMobileMenu() {
         toggleButton.setAttribute('aria-expanded', String(isOpen));
         openIcon.classList.toggle('hidden', isOpen);
         closeIcon.classList.toggle('hidden', !isOpen);
+        document.documentElement.classList.toggle('overflow-hidden', isOpen);
     };
 
     toggleButton.addEventListener('click', () => setMenuOpen(menu.hidden));
@@ -55,6 +39,5 @@ function initMobileMenu() {
 }
 
 export function initNavigation() {
-    initStickyHeader();
     initMobileMenu();
 }
