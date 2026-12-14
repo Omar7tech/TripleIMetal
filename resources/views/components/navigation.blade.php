@@ -4,7 +4,7 @@
 @endphp
 
 <header class="sticky top-0 z-50 border-b border-line bg-white">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-6">
+    <div class="wrap flex h-20 items-center justify-between gap-8">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3 rounded-sm" aria-label="{{ config('app.name') }} home">
             <img src="{{ asset('images/brand/logo-mark.svg') }}" alt="" class="h-10 w-auto">
             <span class="hidden h-3.5 text-charcoal sm:block [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true">
@@ -57,7 +57,7 @@
 
     {{-- Mobile menu --}}
     <nav id="mobile-menu" aria-label="Mobile" hidden class="h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-white lg:hidden">
-        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-4">
+        <div class="wrap flex flex-col gap-8 py-4">
             <ul class="flex flex-col">
                 @foreach ($navigationItems as $item)
                     @php($isActive = request()->routeIs($item['route']))
